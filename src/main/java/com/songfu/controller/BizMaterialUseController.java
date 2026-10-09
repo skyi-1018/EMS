@@ -1,6 +1,7 @@
 package com.songfu.controller;
 
 import com.songfu.annotation.OperationLog;
+import com.songfu.annotation.RequireRole;
 import com.songfu.dto.MaterialUseListParam;
 import com.songfu.pojo.BizMaterialUse;
 import com.songfu.service.BizMaterialUseService;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.YearMonth;
 
+@RequireRole(value = {2})
 @RestController
 @RequestMapping("/material-uses")
 public class BizMaterialUseController {
