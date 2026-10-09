@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songfu.mapper.BizMaterialUseMapper">
+
+    <insert id="batchAdd">
+        insert into biz_material_use (month, material_id, quantity, cost, remark, create_time, update_time) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.month}, #{item.materialId}, #{item.quantity}, #{item.cost}, #{item.remark}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+    <select id="list" resultType="com.songfu.pojo.BizMaterialUse">
+        select mu.id, mu.month, mu.material_id, mu.quantity, mu.cost, mu.remark, mu.create_time, mu.update_time, m.name material_name, m.unit
+        from biz_material_use mu
+        left join  biz_material m on mu.material_id = m.id
+        <where>
+            <if test="param.getMaterialId() != null">
+                and mu.material_id = #{param.materialId}
+            </if>
+            <if test="param.getMonth() != null">
+                and DATE_FORMAT(mu.month, '%Y-%m') = #{param.month}
+            </if>
+        </where>
+        order by mu.id desc
+    </select>
+</mapper>
