@@ -51,15 +51,19 @@ public class BizMaterialUseServiceImpl implements BizMaterialUseService {
         List<BizMaterialStock> materialStockList1 = bizMaterialStockMapper.listByMonth(month.plusMonths(1));
         // 获取当月的进料列表
         List<BizMaterialIn> materialInList = bizMaterialInMapper.listByMonth(month);
+        // 获取材料最近一次进料单价列表
+        List<BizMaterialIn> materialUnitPriceList = bizMaterialInMapper.getUnitPriceList();
 
-        // 材料Map
-        Map<Integer, BizMaterial> materialMap = materialList.stream().collect(Collectors.toMap(BizMaterial::getId, material -> material));
+
         // 进料Map
         Map<Integer, Double> materialInMap = materialInList.stream().collect(Collectors.toMap(BizMaterialIn::getMaterialId, BizMaterialIn::getQuantity));
         // 当月库存Map
         Map<Integer, Double> materialStockMap = materialStockList.stream().collect(Collectors.toMap(BizMaterialStock::getMaterialId, BizMaterialStock::getQuantity));
         // 下个月库存Map
         Map<Integer, Double> materialStockMap1 = materialStockList1.stream().collect(Collectors.toMap(BizMaterialStock::getMaterialId, BizMaterialStock::getQuantity));
+        // 单价Map
+        Map<Integer, Double> materialUnitPriceMap = materialUnitPriceList.stream().collect(Collectors.toMap(BizMaterialIn::getMaterialId, BizMaterialIn::getUnitPrice));
+
 
         // 各材料用料对象列表
         List<BizMaterialUse> materialUseList = new ArrayList<>();
@@ -68,10 +72,11 @@ public class BizMaterialUseServiceImpl implements BizMaterialUseService {
             BizMaterialUse materialUse = new BizMaterialUse();
             materialUse.setMonth(month.atDay(1));
             materialUse.setMaterialId(material.getId());
+            Double unitPrice = materialUnitPriceMap.getOrDefault(material.getId(), 0.0);
+            materialUse.setUnitPrice(unitPrice);
             Double quantity = materialStockMap.getOrDefault(material.getId(), 0.0) + materialInMap.getOrDefault(material.getId(), 0.0) - materialStockMap1.getOrDefault(material.getId(), 0.0);
             materialUse.setQuantity(quantity);
-            Double cost = quantity * material.getUnitPrice();
-            materialUse.setCost(cost);
+            materialUse.setAmount(quantity * unitPrice);
             materialUseList.add(materialUse);
         }
 

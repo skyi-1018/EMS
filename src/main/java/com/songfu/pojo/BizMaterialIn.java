@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -12,11 +13,20 @@ public class BizMaterialIn {
     @TableId(type = IdType.AUTO)
     private Integer id;
 
+    @NotNull(message = "进料日期不得为空")
+    private LocalDate inDate;
+
     @NotNull(message = "材料不得为空")
     private Integer materialId;
 
+    @NotNull(message = "单价不得为空")
+    private Double unitPrice;
+
     @NotNull(message = "数量不得为空")
     private Double quantity;
+
+    @NotNull(message = "金额不得为空")
+    private Double amount;
 
     private String remark;
 

@@ -5,13 +5,13 @@
 <mapper namespace="com.songfu.mapper.BizMaterialUseMapper">
 
     <insert id="batchAdd">
-        insert into biz_material_use (month, material_id, quantity, cost, remark, create_time, update_time) VALUES
+        insert into biz_material_use (month, material_id, unit_price, quantity, amount, remark, create_time, update_time) VALUES
         <foreach collection="list" item="item" separator=",">
-            (#{item.month}, #{item.materialId}, #{item.quantity}, #{item.cost}, #{item.remark}, #{item.createTime}, #{item.updateTime})
+            (#{item.month}, #{item.materialId}, #{item.unitPrice}, #{item.quantity}, #{item.amount}, #{item.remark}, #{item.createTime}, #{item.updateTime})
         </foreach>
     </insert>
     <select id="list" resultType="com.songfu.pojo.BizMaterialUse">
-        select mu.id, mu.month, mu.material_id, mu.quantity, mu.cost, mu.remark, mu.create_time, mu.update_time, m.name material_name, m.unit
+        select mu.id, mu.month, mu.material_id, mu.unit_price, mu.quantity, mu.amount, mu.remark, mu.create_time, mu.update_time, m.name material_name, m.unit
         from biz_material_use mu
         left join  biz_material m on mu.material_id = m.id
         <where>

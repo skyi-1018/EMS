@@ -26,4 +26,9 @@ public interface BizMaterialInMapper extends BaseMapper<BizMaterialIn> {
     * 进料列表按月份查询，还需按材料分组
     * */
     List<BizMaterialIn> listByMonth(YearMonth month);
+
+    /*
+    * 获取材料最近一次进料的单价列表
+    * */
+    List<BizMaterialIn> getUnitPriceList();
 }

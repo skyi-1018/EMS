@@ -19,11 +19,14 @@ public class BizMaterialUse {
     @NotNull(message = "材料不得为空")
     private Integer materialId;
 
+    @NotNull(message = "单价不得为空")
+    private Double unitPrice;
+
     @NotNull(message = "数量不得为空")
     private Double quantity;
 
-    @NotNull(message = "成本不得为空")
-    private Double cost;
+    @NotNull(message = "金额不得为空")
+    private Double amount;
 
     private String remark;
 

@@ -5,7 +5,7 @@
 <mapper namespace="com.songfu.mapper.BizMaterialMapper">
 
     <select id="list" resultType="com.songfu.pojo.BizMaterial">
-        select id, name, unit, unit_price, remark, create_time, update_time
+        select id, name, unit, remark, create_time, update_time
         from biz_material
         where name like CONCAT('%', #{name}, '%')
     </select>

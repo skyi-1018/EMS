@@ -2,9 +2,7 @@ package com.songfu.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.songfu.pojo.BizMaterial;
-import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 

@@ -5,14 +5,14 @@
 <mapper namespace="com.songfu.mapper.BizMaterialInMapper">
     <insert id="batchAdd">
         insert into biz_material_in
-        (material_id, quantity, remark, create_time, update_time) values
+        (in_date, material_id, unit_price, quantity, amount, remark, create_time, update_time) values
         <foreach collection="list" item="item" separator=",">
-            (#{item.materialId}, #{item.quantity}, #{item.remark}, #{item.createTime}, #{item.updateTime})
+            (#{item.inDate}, #{item.materialId}, #{item.unitPrice}, #{item.quantity}, #{item.amount}, #{item.remark}, #{item.createTime}, #{item.updateTime})
         </foreach>
     </insert>
 
     <select id="list" resultType="com.songfu.pojo.BizMaterialIn">
-        select mi.id, mi.material_id, m.name material_name, mi.quantity, mi.remark, mi.create_time, mi.update_time, m.unit
+        select mi.id, mi.in_date, mi.material_id, m.name material_name, mi.unit_price, mi.quantity, mi.amount, mi.remark, mi.create_time, mi.update_time, m.unit
         from biz_material_in mi
         left join biz_material m on m.id = mi.material_id
         <where>
@@ -20,7 +20,7 @@
                 m.id = #{param.materialId}
             </if>
             <if test="param.getStartDate() != null and param.getEndDate() != null">
-                and DATE(mi.create_time) between #{param.startDate} and #{param.endDate}
+                and mi.in_date between #{param.startDate} and #{param.endDate}
             </if>
         </where>
         order by mi.id desc
@@ -28,7 +28,18 @@
     <select id="listByMonth" resultType="com.songfu.pojo.BizMaterialIn">
         select material_id, sum(quantity) quantity
         from biz_material_in
-        where DATE_FORMAT(create_time, '%Y-%m') = #{month}
+        where DATE_FORMAT(in_date, '%Y-%m') = #{month}
         group by material_id
+    </select>
+    <select id="getUnitPriceList" resultType="com.songfu.pojo.BizMaterialIn">
+        select *
+        from (
+            select
+                material_id,
+                unit_price,
+                ROW_NUMBER() over (PARTITION BY material_id ORDER BY in_date DESC) AS rn
+            from biz_material_in
+        ) t
+        where rn = 1
     </select>
 </mapper>

@@ -18,9 +18,6 @@ public class BizMaterial {
     @NotNull(message = "材料单位不得为空")
     private String unit;
 
-    @NotNull(message = "材料单价不得为空")
-    private Double unitPrice;
-
     private String remark;
 
     @TableField(fill = FieldFill.INSERT)
