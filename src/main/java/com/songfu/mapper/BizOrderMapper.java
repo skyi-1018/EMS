@@ -2,15 +2,16 @@ package com.songfu.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.songfu.pojo.BizFilmUse;
 import com.songfu.pojo.BizOrder;
 import com.songfu.vo.OrderKeywordSuggestion;
 import com.songfu.dto.OrderListParam;
 import com.songfu.model.CustomersTotalSalesReport;
 import org.apache.ibatis.annotations.*;
-import org.springframework.web.bind.annotation.GetMapping;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 
@@ -82,4 +83,9 @@ public interface BizOrderMapper extends BaseMapper<BizOrder> {
     * */
     //@MapKey("count")
     Map<String, Long> getOrderCount(LocalDate beginDate, LocalDate endDate);
+
+    /*
+    * 根据月份获取所有膜的月度产量
+    * */
+    List<BizFilmUse> getFilmProductionByMonth(YearMonth month);
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songfu.mapper.BizFilmInMapper">
+    <insert id="batchAdd">
+        insert into biz_film_in (in_date, film_id, thickness, spec, weight, unit_price, amount, remark, create_time, update_time) VALUES
+        <foreach collection="filmInList" separator="," item="item">
+            (#{item.inDate}, #{item.filmId}, #{item.thickness}, #{item.spec}, #{item.weight}, #{item.unitPrice}, #{item.amount}, #{item.remark}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <select id="list" resultType="com.songfu.pojo.BizFilmIn">
+        select fi.id, in_date, film_id, thickness, spec, weight, fi.unit_price, ROUND(amount, 2) amount, fi.remark, fi.create_time, fi.update_time, f.name as film_name
+        from biz_film_in fi
+        left join biz_film f on fi.film_id = f.id
+        <where>
+            <if test="param.getFilmId() != null">
+                film_id = #{param.filmId}
+            </if>
+            <if test="param.getThickness() != null">
+                and thickness = #{param.thickness}
+            </if>
+            <if test="param.getSpec() != null">
+                and spec = #{param.spec}
+            </if>
+            <if test="param.getStartDate() != null and param.getEndDate() != null">
+                and in_date between #{param.startDate} and #{param.endDate}
+            </if>
+        </where>
+        order by fi.id desc
+    </select>
+    <select id="getFilmUnitPriceByMonth" resultType="com.songfu.pojo.BizFilmIn">
+        select film_id, ROUND(AVG(unit_price), 2) as unit_price
+        from biz_film_in
+        where DATE_FORMAT(in_date, '%Y-%m') = #{month}
+        group by film_id
+    </select>
+</mapper>

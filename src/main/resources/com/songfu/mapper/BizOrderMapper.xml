@@ -192,6 +192,13 @@
     <select id="getOrderCount" resultType="java.util.Map">
         select count(*) as count from biz_order where is_deleted = 0 and order_date between #{beginDate} and #{endDate}
     </select>
+    <select id="getFilmProductionByMonth" resultType="com.songfu.pojo.BizFilmUse">
+        select f.id as film_id, round(sum(o.spec_1 * o.spec_2 * o.quantity * 0.0001), 0) as quantity
+        from biz_order o
+        inner join biz_film f on o.process_id = f.process_id
+        where DATE_FORMAT(o.order_date, '%Y-%m') = #{month}
+        group by f.id
+    </select>
 
 
 </mapper>

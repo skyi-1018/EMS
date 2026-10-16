@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songfu.mapper.BizFilmUseMapper">
+    <insert id="batchAdd">
+        insert into biz_film_use (month, film_id, unit_price, quantity, amount, remark, create_time, update_time) VALUES
+        <foreach collection="list" separator="," item="item">
+            (#{item.month}, #{item.filmId}, #{item.unitPrice}, #{item.quantity}, #{item.amount}, #{item.remark}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <select id="list" resultType="com.songfu.pojo.BizFilmUse">
+        select fu.id, fu.month, fu.film_id, fu.unit_price, fu.quantity, ROUND(fu.amount, 2) as amount, fu.remark, fu.create_time, fu.update_time, f.name as film_name
+        from biz_film_use fu
+        left join biz_film f on fu.film_id = f.id
+        <where>
+            <if test="param.getFilmId() != null">
+                fu.film_id = #{param.filmId}
+            </if>
+            <if test="param.getMonth() != null">
+                and DATE_FORMAT(fu.month, '%Y-%m') = #{param.month}
+            </if>
+        </where>
+        order by fu.id desc
+    </select>
+</mapper>
