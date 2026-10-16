@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.songfu</groupId>
     <artifactId>songfu-java</artifactId>
-    <version>1.4.0</version>
+    <version>1.5.0</version>
     <name>songfu-java</name>
     <description>songfu-java</description>
     <url/>
@@ -47,6 +47,7 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
+            <version>26.7.0</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
