@@ -13,6 +13,68 @@ create table biz_customer
 )
     comment '存储客户信息';
 
+create table biz_material
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    name        varchar(10) not null comment '材料名',
+    unit        varchar(10) not null comment '单位',
+    remark      text        null comment '备注',
+    create_time datetime    null comment '创建时间',
+    update_time datetime    null comment '修改时间',
+    constraint biz_material_pk
+        unique (name)
+)
+    comment '普通材料表';
+
+create table biz_material_in
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    in_date     date         not null comment '进料日期',
+    material_id int unsigned not null comment '材料id',
+    unit_price  double       not null comment '单价',
+    quantity    double       not null comment '数量',
+    amount      double       not null comment '金额',
+    remark      text         null comment '备注',
+    create_time datetime     null comment '创建时间',
+    update_time datetime     null comment '修改时间',
+    constraint biz_material_in_biz_material_id_fk
+        foreign key (material_id) references biz_material (id)
+)
+    comment '普通材料进料表';
+
+create table biz_material_stock
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    material_id int unsigned not null comment '材料id',
+    month       date         not null comment '月份',
+    quantity    double       not null comment '数量',
+    remark      text         null comment '备注',
+    create_time datetime     null comment '创建时间',
+    update_time datetime     null comment '修改时间',
+    constraint biz_material_stock_material_id_month_uindex
+        unique (material_id, month)
+)
+    comment '普通材料库存统计';
+
+create table biz_material_use
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    month       date         not null comment '月份',
+    material_id int unsigned not null comment '材料id',
+    unit_price  double       not null comment '单价',
+    quantity    double       not null comment '用料数量',
+    amount      double       not null comment '金额',
+    remark      text         null comment '备注',
+    create_time datetime     null comment '创建时间',
+    update_time datetime     null comment '更新时间',
+    constraint biz_material_use_biz_material_id_fk
+        foreign key (material_id) references biz_material (id)
+);
+
 create table biz_process
 (
     id          int unsigned auto_increment comment '自增id'
@@ -40,6 +102,61 @@ create table biz_customer_process_price
         foreign key (process_id) references biz_process (id)
 )
     comment '客户工艺单价表';
+
+create table biz_film
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    process_id  int unsigned  not null comment '该膜类型对应的工艺id',
+    name        varchar(10)   not null comment '膜名',
+    scale       decimal(4, 2) not null comment '系数',
+    remark      text          null comment '备注',
+    create_time datetime      null comment '创建时间',
+    update_time datetime      null comment '更新时间',
+    constraint biz_film_pk_2
+        unique (name),
+    constraint biz_film_biz_process_id_fk
+        foreign key (process_id) references biz_process (id)
+)
+    comment '膜材料表';
+
+create table biz_film_in
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    in_date     date         not null comment '进料日期',
+    film_id     int unsigned not null comment '膜id',
+    thickness   int          null comment '厚度(μm)',
+    spec        double       not null comment '规格',
+    weight      double       not null comment '重量',
+    unit_price  double       not null comment '单价',
+    amount      double       not null comment '金额',
+    remark      text         null comment '备注',
+    create_time datetime     null comment '进料时间',
+    update_time datetime     null comment '更新时间',
+    constraint biz_film_in_biz_film_id_fk
+        foreign key (film_id) references biz_film (id)
+)
+    comment '膜进料表';
+
+create table biz_film_use
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    month       date         not null comment '月份',
+    film_id     int unsigned not null comment '膜id',
+    unit_price  double       not null comment '单价(元/m²)',
+    quantity    int          not null comment '数量(m²)',
+    amount      double       not null comment '金额',
+    remark      text         null comment '备注',
+    create_time datetime     null comment '创建时间',
+    update_time datetime     null comment '修改时间',
+    constraint biz_film_use_film_id_month_uindex
+        unique (film_id, month),
+    constraint biz_film_use_biz_film_id_fk
+        foreign key (film_id) references biz_film (id)
+)
+    comment '膜用料表';
 
 create table biz_order
 (
@@ -131,5 +248,4 @@ create table sys_operation_log
         foreign key (user_id) references sys_user (id)
 )
     comment '操作日志表';
-
 
