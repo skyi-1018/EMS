@@ -28,4 +28,9 @@ public interface BizFilmUseMapper extends BaseMapper<BizFilmUse> {
     * */
     @Delete("delete from biz_film_use where DATE_FORMAT(month, '%Y-%m') = #{month}")
     void deleteByMonth(YearMonth month);
+
+    /*
+    * 按月份查询用料列表
+    * */
+    List<BizFilmUse> listByMonth(YearMonth month);
 }

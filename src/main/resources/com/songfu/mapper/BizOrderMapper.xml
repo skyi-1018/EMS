@@ -199,6 +199,20 @@
         where DATE_FORMAT(o.order_date, '%Y-%m') = #{month}
         group by f.id
     </select>
+    <select id="listByMonth" resultType="com.songfu.pojo.BizOrder">
+        select
+            c.name as customer_name,
+            round(sum(
+                case
+                    when o.special_unit_price is not null then spec_1 * spec_2 * quantity * special_unit_price * 0.0001
+                    else spec_1 * spec_2 * quantity * cp.real_unit_price * 0.0001 end
+            ), 2) as amount
+        from biz_order o
+        left join biz_customer_process_price cp on o.customer_id = cp.customer_id and o.process_id = cp.process_id
+        left join biz_customer c on o.customer_id = c.id
+        where DATE_FORMAT(o.order_date, '%Y-%m') = #{month}
+        group by o.customer_id
+    </select>
 
 
 </mapper>

@@ -11,6 +11,7 @@ import org.apache.ibatis.annotations.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
@@ -88,4 +89,9 @@ public interface BizOrderMapper extends BaseMapper<BizOrder> {
     * 根据月份获取所有膜的月度产量
     * */
     List<BizFilmUse> getFilmProductionByMonth(YearMonth month);
+
+    /*
+    * 根据月份获取客户月度产值
+    * */
+    List<BizOrder> listByMonth(YearMonth month);
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songfu.mapper.BizProfitMapper">
+
+    <select id="list" resultType="com.songfu.pojo.BizProfit">
+        select id, month, ROUND(revenue, 2) as revenue, ROUND(expenditure, 2) as expenditure, ROUND(profit, 2) as profit, remark, create_time, update_time
+        from biz_profit
+        <where>
+            <if test="param.getMonth() != null">
+                DATE_FORMAT(month, '%Y-%m') = #{param.month}
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

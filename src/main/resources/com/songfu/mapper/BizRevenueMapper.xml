@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.songfu.mapper.BizRevenueMapper">
+    <insert id="batchAdd">
+        insert into biz_revenue (month, name, amount, remark, create_time, update_time) VALUES
+        <foreach collection="list" separator="," item="item">
+            (#{item.month}, #{item.name}, #{item.amount}, #{item.remark}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <select id="list" resultType="com.songfu.pojo.BizRevenue">
+        select *
+        from biz_revenue
+        <where>
+            <if test="param.getMonth() != null">
+                DATE_FORMAT(month, '%Y-%m') = #{param.month}
+            </if>
+            <if test="param.getName() != null and param.getName() != ''">
+                and name like CONCAT('%', #{param.name}, '%')
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>
