@@ -3,7 +3,6 @@ package com.songfu.controller;
 import com.songfu.annotation.OperationLog;
 import com.songfu.annotation.RequireRole;
 import com.songfu.dto.ProfitListParam;
-import com.songfu.pojo.BizProfit;
 import com.songfu.service.BizProfitService;
 import com.songfu.vo.Result;
 import org.springframework.beans.factory.annotation.Autowired;
