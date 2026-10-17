@@ -13,6 +13,21 @@ create table biz_customer
 )
     comment '存储客户信息';
 
+create table biz_expenditure
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    month       date        not null comment '月份',
+    name        varchar(10) not null comment '支出项目',
+    amount      double      not null comment '金额',
+    remark      text        null comment '备注',
+    create_time datetime    null comment '创建时间',
+    update_time datetime    null comment '更新时间',
+    constraint biz_expenditure_month_name_uindex
+        unique (month, name)
+)
+    comment '月支出表';
+
 create table biz_material
 (
     id          int unsigned auto_increment comment '自增id'
@@ -203,6 +218,40 @@ create table biz_prepare_order
         foreign key (process_id) references biz_process (id)
 )
     comment '预备订单';
+
+create table biz_profit
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    month       date     not null comment '月份',
+    revenue     double   not null comment '收入',
+    expenditure double   not null comment '支出',
+    profit      double   not null comment '利润',
+    remark      text     null comment '备注',
+    create_time datetime null comment '创建时间',
+    update_time datetime null comment '修改时间',
+    constraint biz_profit_pk
+        unique (month),
+    constraint biz_profit_pk_2
+        unique (month)
+)
+    comment '月利润表';
+
+create table biz_revenue
+(
+    id          int unsigned auto_increment comment '自增id'
+        primary key,
+    month       date        not null comment '月份',
+    name        varchar(10) not null comment '收入项目',
+    amount      double      not null comment '金额',
+    remark      text        null comment '备注',
+    create_time datetime    null comment '创建时间',
+    update_time datetime    null comment '修改时间'
+)
+    comment '月收入表';
+
+create index biz_revenue_month_name_index
+    on biz_revenue (month, name);
 
 create table sys_update_log
 (
