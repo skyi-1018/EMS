@@ -42,4 +42,10 @@
         ) t
         where rn = 1
     </select>
+    <select id="listByMonthForReport" resultType="com.songfu.pojo.BizMaterialIn">
+        select mi.id, mi.in_date, mi.material_id, mi.unit_price, mi.quantity, mi.amount, mi.remark, mi.create_time, mi.update_time, m.name as material_name
+        from biz_material_in mi
+        left join biz_material m on mi.material_id = m.id
+        where DATE_FORMAT(mi.in_date, '%Y-%m') = #{month}
+    </select>
 </mapper>
