@@ -22,11 +22,12 @@ public class BizMaterialUseController {
     /*
     * 用料计算
     * 传入月份，计算该月份各材料用量、成本，并插入到数据库
+    * @param mode 1:所有材料 2:单个材料
     * */
     @OperationLog("用料计算")
     @GetMapping("/calc")
-    public Result calcMaterialUse(YearMonth month) {
-        bizMaterialUseService.calcMaterialUse(month);
+    public Result calcMaterialUse(Integer mode, YearMonth month, Integer materialId) {
+        bizMaterialUseService.calcMaterialUse(mode, month, materialId);
         return Result.success();
     }
 

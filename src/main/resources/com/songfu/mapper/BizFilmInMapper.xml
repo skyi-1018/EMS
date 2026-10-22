@@ -36,4 +36,10 @@
         where DATE_FORMAT(in_date, '%Y-%m') = #{month}
         group by film_id
     </select>
+    <select id="listByMonth" resultType="com.songfu.pojo.BizFilmIn">
+        select fi.id, fi.in_date, fi.film_id, fi.thickness, fi.spec, fi.weight, fi.unit_price, fi.amount, fi.remark, fi.create_time, fi.update_time, f.name as film_name
+        from biz_film_in fi
+        left join biz_film f on fi.film_id = f.id
+        where DATE_FORMAT(in_date, '%Y-%m') = #{month}
+    </select>
 </mapper>

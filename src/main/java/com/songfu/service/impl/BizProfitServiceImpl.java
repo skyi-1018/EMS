@@ -2,17 +2,19 @@ package com.songfu.service.impl;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.songfu.dto.ProfitListParam;
-import com.songfu.mapper.BizExpenditureMapper;
-import com.songfu.mapper.BizProfitMapper;
-import com.songfu.mapper.BizRevenueMapper;
-import com.songfu.pojo.BizProfit;
+import com.songfu.mapper.*;
+import com.songfu.pojo.*;
 import com.songfu.service.BizProfitService;
+import com.songfu.utils.MonthlyReportExportUtil;
 import com.songfu.vo.PageResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
+import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.List;
 
 @Service
 public class BizProfitServiceImpl implements BizProfitService {
@@ -25,6 +27,18 @@ public class BizProfitServiceImpl implements BizProfitService {
 
     @Autowired
     private BizRevenueMapper bizRevenueMapper;
+
+    @Autowired
+    private BizOrderMapper bizOrderMapper;
+
+    @Autowired
+    private BizMaterialInMapper bizMaterialInMapper;
+
+    @Autowired
+    private BizFilmInMapper bizFilmInMapper;
+
+    @Autowired
+    private MonthlyReportExportUtil monthlyReportExportUtil;
 
     @Override
     public PageResult<BizProfit> list(ProfitListParam param) {
@@ -58,5 +72,32 @@ public class BizProfitServiceImpl implements BizProfitService {
         profit.setExpenditure(totalExpenditure);
         profit.setProfit(totalRevenue - totalExpenditure);
         bizProfitMapper.insert(profit);
+    }
+
+    @Override
+    public byte[] exportMonthlyReport(YearMonth month) throws IOException {
+        // 获取开始日期与结束日期
+        LocalDate startDate = month.atDay(1);
+        LocalDate endDate = month.atEndOfMonth();
+
+        // 1.获取支出列表
+        List<BizExpenditure> expenditureList = bizExpenditureMapper.listByMonth(month);
+
+        // 2.获取收入列表
+        List<BizRevenue> revenueList = bizRevenueMapper.listByMonth(month);
+
+        // 3.获取普通材料进料列表
+        List<BizMaterialIn> materialInList = bizMaterialInMapper.listByMonthForReport(month);
+
+        // 4.获取膜进料列表
+        List<BizFilmIn> filmInList = bizFilmInMapper.listByMonth(month);
+
+        // 5.根据月份获取订单列表
+        List<BizOrder> orderList = bizOrderMapper.listForExcel(startDate, endDate, null);
+
+        // 获取报表
+        return monthlyReportExportUtil.buildBytes(monthlyReportExportUtil.exportMonthlyReport(
+                expenditureList, revenueList, materialInList, filmInList, orderList
+        ));
     }
 }

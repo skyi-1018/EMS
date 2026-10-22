@@ -5,6 +5,7 @@ import com.songfu.dto.ProfitListParam;
 import com.songfu.pojo.BizProfit;
 import com.songfu.vo.PageResult;
 
+import java.io.IOException;
 import java.time.YearMonth;
 
 public interface BizProfitService {
@@ -22,4 +23,9 @@ public interface BizProfitService {
     * 利润计算
     * */
     void calcProfitByMonth(YearMonth month);
+
+    /*
+    * 月度报表导出
+    * */
+    byte[] exportMonthlyReport(YearMonth month) throws IOException;
 }

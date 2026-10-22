@@ -35,4 +35,11 @@ public interface BizExpenditureMapper extends BaseMapper<BizExpenditure> {
     * */
     @Select("select round(sum(amount), 2) from biz_expenditure where DATE_FORMAT(month, '%Y-%m') = #{month}")
     Double getTotalByMonth(YearMonth month);
+
+    /*
+    * 根据月份查询
+    * */
+    @Select("select id, month, name, amount, remark, create_time, update_time" +
+            " from biz_expenditure where DATE_FORMAT(month, '%Y-%m') = #{month}")
+    List<BizExpenditure> listByMonth(YearMonth month);
 }

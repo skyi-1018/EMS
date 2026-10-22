@@ -39,9 +39,13 @@ public class BizMaterialUseServiceImpl implements BizMaterialUseService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void calcMaterialUse(YearMonth month) {
-        // 先删除此月的用料记录
-        bizMaterialUseMapper.deleteByMonth(month);
+    public void calcMaterialUse(Integer mode, YearMonth month, Integer materialId) {
+        // 先删除用料记录
+        if (mode == 1) {
+            bizMaterialUseMapper.deleteByMonth(month);
+        } else if (mode == 2) {
+            bizMaterialUseMapper.deleteByMonthAndMaterialId(month, materialId);
+        }
 
         // 获取材料列表
         List<BizMaterial> materialList = bizMaterialMapper.selectList(null);
@@ -65,23 +69,35 @@ public class BizMaterialUseServiceImpl implements BizMaterialUseService {
         Map<Integer, Double> materialUnitPriceMap = materialUnitPriceList.stream().collect(Collectors.toMap(BizMaterialIn::getMaterialId, BizMaterialIn::getUnitPrice));
 
 
-        // 各材料用料对象列表
-        List<BizMaterialUse> materialUseList = new ArrayList<>();
-        // 循环材料列表，获取各材料用料
-        for (BizMaterial material : materialList) {
+        if (mode == 1) {
+            // 各材料用料对象列表
+            List<BizMaterialUse> materialUseList = new ArrayList<>();
+            // 循环材料列表，获取各材料用料
+            for (BizMaterial material : materialList) {
+                BizMaterialUse materialUse = new BizMaterialUse();
+                materialUse.setMonth(month.atDay(1));
+                materialUse.setMaterialId(material.getId());
+                Double unitPrice = materialUnitPriceMap.getOrDefault(material.getId(), 0.0);
+                materialUse.setUnitPrice(unitPrice);
+                Double quantity = materialStockMap.getOrDefault(material.getId(), 0.0) + materialInMap.getOrDefault(material.getId(), 0.0) - materialStockMap1.getOrDefault(material.getId(), 0.0);
+                materialUse.setQuantity(quantity);
+                materialUse.setAmount(quantity * unitPrice);
+                materialUseList.add(materialUse);
+            }
+
+            // 插入数据库
+            bizMaterialUseMapper.batchAdd(materialUseList);
+        } else if (mode == 2) {
             BizMaterialUse materialUse = new BizMaterialUse();
             materialUse.setMonth(month.atDay(1));
-            materialUse.setMaterialId(material.getId());
-            Double unitPrice = materialUnitPriceMap.getOrDefault(material.getId(), 0.0);
+            materialUse.setMaterialId(materialId);
+            Double unitPrice = materialUnitPriceMap.getOrDefault(materialId, 0.0);
             materialUse.setUnitPrice(unitPrice);
-            Double quantity = materialStockMap.getOrDefault(material.getId(), 0.0) + materialInMap.getOrDefault(material.getId(), 0.0) - materialStockMap1.getOrDefault(material.getId(), 0.0);
+            Double quantity = materialStockMap.getOrDefault(materialId, 0.0) + materialInMap.getOrDefault(materialId, 0.0) - materialStockMap1.getOrDefault(materialId, 0.0);
             materialUse.setQuantity(quantity);
             materialUse.setAmount(quantity * unitPrice);
-            materialUseList.add(materialUse);
+            bizMaterialUseMapper.insert(materialUse);
         }
-
-        // 插入数据库
-        bizMaterialUseMapper.batchAdd(materialUseList);
     }
 
     @Override

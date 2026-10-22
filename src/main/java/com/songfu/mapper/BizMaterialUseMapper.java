@@ -34,4 +34,10 @@ public interface BizMaterialUseMapper extends BaseMapper<BizMaterialUse> {
     * 根据月份获取用料金额列表
     * */
     List<BizMaterialUse> listByMonth(YearMonth month);
+
+    /*
+    * 根据月份与材料ID删除
+    * */
+    @Delete("delete from biz_material_use where DATE_FORMAT(month, '%Y-%m') = #{month} and material_id = #{materialId}")
+    void deleteByMonthAndMaterialId(YearMonth month, Integer materialId);
 }

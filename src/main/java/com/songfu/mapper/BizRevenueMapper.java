@@ -35,4 +35,11 @@ public interface BizRevenueMapper extends BaseMapper<BizRevenue> {
      * */
     @Select("select round(sum(amount), 2) from biz_revenue where DATE_FORMAT(month, '%Y-%m') = #{month}")
     Double getTotalByMonth(YearMonth month);
+
+
+    /*
+    * 根据月份获取收入列表
+    * */
+    @Select("select id, month, name, amount, remark, create_time, update_time from biz_revenue where DATE_FORMAT(month, '%Y-%m') = #{month}")
+    List<BizRevenue> listByMonth(YearMonth month);
 }

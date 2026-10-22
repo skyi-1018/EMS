@@ -4,6 +4,7 @@ import com.songfu.dto.MaterialUseListParam;
 import com.songfu.pojo.BizMaterialUse;
 import com.songfu.vo.PageResult;
 
+import java.time.Year;
 import java.time.YearMonth;
 
 public interface BizMaterialUseService {
@@ -11,7 +12,7 @@ public interface BizMaterialUseService {
     /*
     * 用料计算
     * */
-    void calcMaterialUse(YearMonth month);
+    void calcMaterialUse(Integer mode, YearMonth month, Integer materialId);
 
     /*
     * 用料列表条件分页查询
