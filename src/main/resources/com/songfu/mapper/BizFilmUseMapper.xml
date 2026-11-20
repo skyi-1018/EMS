@@ -11,7 +11,7 @@
     </insert>
 
     <select id="list" resultType="com.songfu.pojo.BizFilmUse">
-        select fu.id, fu.month, fu.film_id, fu.unit_price, fu.quantity, ROUND(fu.amount, 2) as amount, fu.remark, fu.create_time, fu.update_time, f.name as film_name
+        select fu.id, fu.month, fu.film_id, ROUND(fu.unit_price, 3) as unit_price, fu.quantity, ROUND(fu.amount, 2) as amount, fu.remark, fu.create_time, fu.update_time, f.name as film_name
         from biz_film_use fu
         left join biz_film f on fu.film_id = f.id
         <where>
