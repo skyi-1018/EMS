@@ -14,6 +14,7 @@ import com.songfu.service.BizPrintService;
 import com.songfu.vo.PageResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
@@ -139,6 +140,7 @@ public class BizOrderServiceImpl implements BizOrderService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void ABModeSubmitAndPrint(OrderABModeParam orderABMode) throws Exception {
         // 1.先调用本类的ABModeAdd方法，将两个订单添加到数据库
         List<Integer> ids = ABModeAdd(orderABMode);
@@ -148,6 +150,7 @@ public class BizOrderServiceImpl implements BizOrderService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void submitAndPrint(BizOrder order) throws Exception {
         // 1.先调用Mapper的add方法，将订单添加到数据库
         Integer orderId = add(order);

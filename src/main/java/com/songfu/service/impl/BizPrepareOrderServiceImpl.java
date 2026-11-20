@@ -57,6 +57,7 @@ public class BizPrepareOrderServiceImpl implements BizPrepareOrderService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void ABModeAdd(OrderABModeParam orderABMode) {
         BizPrepareOrder orderA = new BizPrepareOrder();
         BizPrepareOrder orderB = new BizPrepareOrder();
