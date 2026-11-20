@@ -12,7 +12,7 @@
     </insert>
 
     <select id="list" resultType="com.songfu.pojo.BizMaterialIn">
-        select mi.id, mi.in_date, mi.material_id, m.name material_name, mi.unit_price, mi.quantity, mi.amount, mi.remark, mi.create_time, mi.update_time, m.unit
+        select mi.id, mi.in_date, mi.material_id, m.name material_name, mi.unit_price, mi.quantity, ROUND(mi.amount, 2) as amount, mi.remark, mi.create_time, mi.update_time, m.unit
         from biz_material_in mi
         left join biz_material m on m.id = mi.material_id
         <where>
