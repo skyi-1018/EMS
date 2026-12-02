@@ -2,6 +2,7 @@ package com.songfu.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.songfu.model.ProcessProductionArea;
 import com.songfu.pojo.BizFilmUse;
 import com.songfu.pojo.BizOrder;
 import com.songfu.vo.OrderKeywordSuggestion;
@@ -93,4 +94,9 @@ public interface BizOrderMapper extends BaseMapper<BizOrder> {
     * 根据月份获取客户月度产值
     * */
     List<BizOrder> listByMonth(YearMonth month);
+
+    /*
+    * 根据月份获取各工艺产量与产值
+    * */
+    List<ProcessProductionArea> getProcessProductionAndValueByMonth(YearMonth month);
 }

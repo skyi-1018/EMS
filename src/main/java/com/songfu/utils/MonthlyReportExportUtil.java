@@ -1,5 +1,6 @@
 package com.songfu.utils;
 
+import com.songfu.model.ProcessProductionArea;
 import com.songfu.pojo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Cell;
@@ -21,7 +22,10 @@ public class MonthlyReportExportUtil {
             List<BizRevenue> revenueList, // 收入列表
             List<BizMaterialIn> materialInList, // 普通材料进料列表
             List<BizFilmIn> filmInList, // 膜材料进料列表
-            List<BizOrder> orderList // 订单列表
+            List<BizOrder> orderList, // 订单列表
+            List<BizMaterialUse> materialUseList, // 普通材料用料列表
+            List<BizFilmUse> filmUseList, // 膜材料用料列表
+            List<ProcessProductionArea> processProductionAreaList // 各工艺生产面积列表
     ) {
         // 1.创建工作薄
         XSSFWorkbook workbook = new XSSFWorkbook();
@@ -290,6 +294,116 @@ public class MonthlyReportExportUtil {
         orderSheet.setColumnWidth(9, 11 * 256);
         orderSheet.setColumnWidth(10, 40 * 256);
 
+        // 创建用料表
+        XSSFSheet materialUseSheet = workbook.createSheet("用料");
+        int materialUsePoiRowIndex = 1;
+
+        // 构建表头
+        XSSFRow materialUseHeaderRow = materialUseSheet.createRow(0);
+        String[] materialUseHeaders = {"材料", "数量", "单位", "单价", "金额", "备注"};
+        for (int colIndex = 0; colIndex < materialUseHeaders.length; colIndex++){
+            materialUseHeaderRow.createCell(colIndex).setCellValue(materialUseHeaders[colIndex]);
+        }
+
+        for(BizMaterialUse materialUse : materialUseList) {
+            XSSFRow row = materialUseSheet.createRow(materialUsePoiRowIndex);
+            int showRowIndex = materialUsePoiRowIndex + 1;
+
+            row.createCell(0).setCellValue(materialUse.getMaterialName());
+
+            Cell quantity = row.createCell(1);
+            quantity.setCellValue(materialUse.getQuantity());
+            quantity.setCellStyle(numberCellStyle_0);
+
+            row.createCell(2).setCellValue(materialUse.getUnit());
+
+            Cell unitPrice = row.createCell(3);
+            unitPrice.setCellValue(materialUse.getUnitPrice());
+            unitPrice.setCellStyle(numberCellStyle_2);
+
+            Cell amount = row.createCell(4);
+            amount.setCellFormula("ROUND(B" + showRowIndex + "*D" + showRowIndex + ", 2)");
+            amount.setCellStyle(numberCellStyle_2);
+
+            row.createCell(5).setCellValue(materialUse.getRemark());
+
+            materialUsePoiRowIndex++;
+        }
+
+        for (BizFilmUse filmUse : filmUseList) {
+            XSSFRow row = materialUseSheet.createRow(materialUsePoiRowIndex);
+            int showRowIndex = materialUsePoiRowIndex + 1;
+
+            log.info("filmUse: {}", filmUse);
+
+            row.createCell(0).setCellValue(filmUse.getFilmName());
+
+            Cell quantity = row.createCell(1);
+            quantity.setCellValue(filmUse.getQuantity());
+            quantity.setCellStyle(numberCellStyle_0);
+
+            row.createCell(2).setCellValue("m²");
+
+            Cell unitPrice = row.createCell(3);
+            unitPrice.setCellValue(filmUse.getUnitPrice());
+            unitPrice.setCellStyle(numberCellStyle_2);
+
+            Cell amount = row.createCell(4);
+            amount.setCellFormula("ROUND(B" + showRowIndex + "*D" + showRowIndex + ", 2)");
+            amount.setCellStyle(numberCellStyle_2);
+
+            row.createCell(5).setCellValue(filmUse.getRemark());
+
+            materialUsePoiRowIndex++;
+        }
+        // 合计
+        if (!materialUseList.isEmpty() || !filmUseList.isEmpty()) {
+            XSSFRow materialUseTotalRow = materialUseSheet.createRow(materialUsePoiRowIndex);
+            materialUseTotalRow.createCell(3).setCellValue("合计");
+            materialUseTotalRow.createCell(4).setCellFormula("SUM(E2:E" + materialUsePoiRowIndex + ")");
+        }
+
+        // 设置列宽度
+        materialUseSheet.setColumnWidth(0, 12 * 256);
+        materialUseSheet.setColumnWidth(1, 10 * 256);
+        materialUseSheet.setColumnWidth(2, 6 * 256);
+        materialUseSheet.setColumnWidth(3, 10 * 256);
+        materialUseSheet.setColumnWidth(4, 12 * 256);
+        materialUseSheet.setColumnWidth(5, 30 * 256);
+
+        // 创建生产面积表
+        XSSFSheet productionAreaSheet = workbook.createSheet("生产面积");
+        int productionAreaPoiRowIndex = 1;
+
+        // 构建表头
+        XSSFRow productionAreaHeaderRow = productionAreaSheet.createRow(0);
+        String[] productionAreaHeaders = {"工艺", "面积", "金额"};
+        for (int colIndex = 0; colIndex < productionAreaHeaders.length; colIndex++){
+            productionAreaHeaderRow.createCell(colIndex).setCellValue(productionAreaHeaders[colIndex]);
+        }
+
+        for(ProcessProductionArea productionArea : processProductionAreaList) {
+            XSSFRow row = productionAreaSheet.createRow(productionAreaPoiRowIndex);
+
+            row.createCell(0).setCellValue(productionArea.getProcessName());
+
+            Cell area = row.createCell(1);
+            area.setCellValue(productionArea.getArea());
+            area.setCellStyle(numberCellStyle_2);
+
+            Cell amount = row.createCell(2);
+            amount.setCellValue(productionArea.getAmount());
+            amount.setCellStyle(numberCellStyle_2);
+
+            productionAreaPoiRowIndex++;
+        }
+
+
+        // 设置列宽度
+        productionAreaSheet.setColumnWidth(0, 12 * 256);
+        productionAreaSheet.setColumnWidth(1, 12 * 256);
+        productionAreaSheet.setColumnWidth(2, 12 * 256);
+
         return workbook;
     }
 
@@ -297,7 +411,7 @@ public class MonthlyReportExportUtil {
     * 转为字节数据
      */
     public byte[] buildBytes(XSSFWorkbook workbook) throws IOException {
-        try (ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
+        try (ByteArrayOutputStream bos = new ByteArrayOutputStream(); workbook) {
             workbook.write(bos);
             return bos.toByteArray();
         }

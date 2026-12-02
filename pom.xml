@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.songfu</groupId>
     <artifactId>songfu-java</artifactId>
-    <version>1.5.0</version>
+    <version>1.6.2</version>
     <name>songfu-java</name>
     <description>songfu-java</description>
     <url/>
@@ -47,7 +47,7 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <version>26.7.0</version>
+            <version>26.10.0</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
@@ -102,7 +102,7 @@
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
-            <version>1.86</version>
+            <version>1.87</version>
         </dependency>
     </dependencies>
 

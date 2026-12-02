@@ -2,10 +2,7 @@ package com.songfu.service.impl;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.songfu.dto.MaterialUseListParam;
-import com.songfu.mapper.BizMaterialInMapper;
-import com.songfu.mapper.BizMaterialMapper;
-import com.songfu.mapper.BizMaterialStockMapper;
-import com.songfu.mapper.BizMaterialUseMapper;
+import com.songfu.mapper.*;
 import com.songfu.pojo.BizMaterial;
 import com.songfu.pojo.BizMaterialIn;
 import com.songfu.pojo.BizMaterialStock;

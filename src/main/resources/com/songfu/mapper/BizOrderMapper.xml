@@ -213,6 +213,21 @@
         where DATE_FORMAT(o.order_date, '%Y-%m') = #{month}
         group by o.customer_id
     </select>
+    <select id="getProcessProductionAndValueByMonth" resultType="com.songfu.model.ProcessProductionArea">
+        select
+            p.name as process_name,
+            round(sum(o.spec_1 * o.spec_2 * o.quantity * 0.0001), 2) as area,
+            round(sum(
+                case
+                    when o.special_unit_price is not null then o.spec_1 * o.spec_2 * o.quantity * o.special_unit_price * 0.0001
+                    else o.spec_1 * o.spec_2 * o.quantity * cp.real_unit_price * 0.0001 end
+            ), 2) as amount
+        from biz_order o
+        left join biz_process p on o.process_id = p.id
+        left join biz_customer_process_price cp on o.customer_id = cp.customer_id
+        where DATE_FORMAT(o.order_date, '%Y-%m') = #{month}
+        group by o.process_id
+    </select>
 
 
 </mapper>

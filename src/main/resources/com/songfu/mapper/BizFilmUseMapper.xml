@@ -25,10 +25,9 @@
         order by fu.id desc
     </select>
     <select id="listByMonth" resultType="com.songfu.pojo.BizFilmUse">
-        select f.name as film_name, sum(fu.amount) as amount
+        select f.name as film_name, fu.unit_price, fu.quantity, fu.amount, fu.remark
         from biz_film_use fu
         left join biz_film f on fu.film_id = f.id
         where DATE_FORMAT(month, '%Y-%m') = #{month}
-        group by fu.film_id
     </select>
 </mapper>

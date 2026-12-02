@@ -25,10 +25,9 @@
         order by mu.id desc
     </select>
     <select id="listByMonth" resultType="com.songfu.pojo.BizMaterialUse">
-        select m.name as material_name, sum(mu.amount) as amount
+        select m.name as material_name, mu.unit_price, mu.quantity, m.unit, mu.amount as amount
         from biz_material_use mu
         left join biz_material m on mu.material_id = m.id
         where DATE_FORMAT(mu.month, '%Y-%m') = #{month}
-        group by mu.material_id
     </select>
 </mapper>

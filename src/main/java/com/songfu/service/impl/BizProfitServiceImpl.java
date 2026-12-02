@@ -3,6 +3,7 @@ package com.songfu.service.impl;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.songfu.dto.ProfitListParam;
 import com.songfu.mapper.*;
+import com.songfu.model.ProcessProductionArea;
 import com.songfu.pojo.*;
 import com.songfu.service.BizProfitService;
 import com.songfu.utils.MonthlyReportExportUtil;
@@ -39,6 +40,12 @@ public class BizProfitServiceImpl implements BizProfitService {
 
     @Autowired
     private MonthlyReportExportUtil monthlyReportExportUtil;
+
+    @Autowired
+    private BizMaterialUseMapper bizMaterialUseMapper;
+
+    @Autowired
+    private BizFilmUseMapper bizFilmUseMapper;
 
     @Override
     public PageResult<BizProfit> list(ProfitListParam param) {
@@ -95,9 +102,18 @@ public class BizProfitServiceImpl implements BizProfitService {
         // 5.根据月份获取订单列表
         List<BizOrder> orderList = bizOrderMapper.listForExcel(startDate, endDate, null);
 
+        // 6.获取普通用料列表
+        List<BizMaterialUse> materialUseList = bizMaterialUseMapper.listByMonth(month);
+
+        // 7.获取膜用料列表
+        List<BizFilmUse> filmUseList = bizFilmUseMapper.listByMonth(month);
+
+        // 8.获取各工艺生产面积列表
+        List<ProcessProductionArea> processProductionAreaList = bizOrderMapper.getProcessProductionAndValueByMonth(month);
+
         // 获取报表
         return monthlyReportExportUtil.buildBytes(monthlyReportExportUtil.exportMonthlyReport(
-                expenditureList, revenueList, materialInList, filmInList, orderList
+                expenditureList, revenueList, materialInList, filmInList, orderList, materialUseList, filmUseList, processProductionAreaList
         ));
     }
 }

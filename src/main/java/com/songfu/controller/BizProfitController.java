@@ -55,6 +55,7 @@ public class BizProfitController {
     /*
     * 根据月份获取报表
     * */
+    @OperationLog("根据月份获取报表")
     @GetMapping("/export")
     public void exportMonthlyReport(
             YearMonth month,
