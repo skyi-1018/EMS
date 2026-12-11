@@ -25,9 +25,9 @@ public class BizPrepareOrderController {
      * 预备订单信息列表查询
      * */
     @GetMapping
-    public Result list() {
+    public Result list(Integer customerId, String productName) {
         log.info("预备订单信息列表查询");
-        return Result.success(bizPrepareOrderService.list());
+        return Result.success(bizPrepareOrderService.list(customerId, productName));
     }
 
     /*

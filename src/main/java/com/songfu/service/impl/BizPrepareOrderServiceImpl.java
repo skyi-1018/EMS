@@ -1,6 +1,5 @@
 package com.songfu.service.impl;
 
-import com.songfu.mapper.BizOrderMapper;
 import com.songfu.mapper.BizPrepareOrderMapper;
 import com.songfu.pojo.BizOrder;
 import com.songfu.dto.OrderABModeParam;
@@ -12,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,8 +27,8 @@ public class BizPrepareOrderServiceImpl implements BizPrepareOrderService {
     private BizPrintService printService;
 
     @Override
-    public List<BizPrepareOrder> list() {
-        return bizPrepareOrderMapper.list();
+    public List<BizPrepareOrder> list(Integer customerId, String productName) {
+        return bizPrepareOrderMapper.list(customerId, productName);
     }
 
     @Override

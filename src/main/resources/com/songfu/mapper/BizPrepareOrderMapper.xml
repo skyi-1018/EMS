@@ -10,6 +10,14 @@
         left join biz_customer c on po.customer_id = c.id
         left join biz_process p on po.process_id = p.id
         left join biz_customer_process_price cp on po.customer_id = cp.customer_id and po.process_id = cp.process_id
+        <where>
+            <if test="customerId != null">
+                po.customer_id = #{customerId}
+            </if>
+            <if test="productName != null and productName != ''">
+                and po.product_name like concat('%', #{productName}, '%')
+            </if>
+        </where>
         order by po.customer_id, po.id
     </select>
 </mapper>

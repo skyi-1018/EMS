@@ -11,7 +11,7 @@ public interface BizPrepareOrderService {
     /*
     * 预备订单信息列表查询
     * */
-    List<BizPrepareOrder> list();
+    List<BizPrepareOrder> list(Integer customerId, String productName);
 
     /*
     * 根据ids批量删除预备订单

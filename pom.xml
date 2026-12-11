@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.songfu</groupId>
     <artifactId>songfu-java</artifactId>
-    <version>1.6.2</version>
+    <version>1.6.3</version>
     <name>songfu-java</name>
     <description>songfu-java</description>
     <url/>
